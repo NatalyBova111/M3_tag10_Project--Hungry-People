@@ -1,0 +1,13 @@
+/* Bold */
+@font-face {
+  font-family: "Banny";
+  src: url("/fonts/Banny-BoldRound.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html, body, #root { margin: 0; padding: 0; }
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }

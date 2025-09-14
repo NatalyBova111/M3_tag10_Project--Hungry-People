@@ -1,0 +1,152 @@
+/* ==== BOOKING — локальные переменные  ==== */
+.booking{
+  --card-size: 475px;    /* размер квадрата с фото */
+  --accent-size: 226px;  /* размер жёлтой рамки */
+  --accent-bw: 20px;     /* толщина рамки */
+
+  background:#fff;
+  color:#111;
+  padding:56px 0 48px;
+}
+
+/* Сетка: форма слева, фото справа */
+.booking__container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 24px;
+
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:48px;
+  align-items:center;
+}
+@media (max-width:900px){
+  .booking__container{ grid-template-columns:1fr; gap:28px; }
+}
+
+/* Заголовок */
+.booking__title{
+  font-family:"Banny", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight:700;
+  font-size:36px;
+  line-height:48px;
+  text-transform:uppercase;
+  text-align:center;
+  margin:0;
+}
+.booking__dash{
+  width:56px; height:6px; background:#E8C300;
+  margin:8px auto 24px; border-radius:3px;
+}
+.booking__thanks{
+  text-align:center; margin:12px 0 0;
+  font:700 16px/24px "Open Sans", system-ui; color:#111;
+}
+
+/* Форма */
+.booking__form{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  width:100%;
+}
+.booking__input{
+  height:48px;
+  background:#efefef;
+  border:1px solid #e3e3e3;
+  border-radius:6px;
+  padding:0 12px;
+  font:14px "Open Sans", system-ui;
+  outline:none;
+}
+.booking__input:focus{ border-color:#cfcfcf; }
+.booking__btn{
+  grid-column:1 / -1;
+  height:60px;
+  background:#E8C300;
+  color:#fff;
+  border:none;
+  border-radius:0;
+  font:700 12px/20px "Open Sans", system-ui;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:transform .12s ease, opacity .12s ease;
+}
+.booking__btn:hover{ transform:translateY(-1px); }
+.booking__btn:active{ transform:translateY(0); opacity:.95; }
+
+/* === Фото с жёлтой рамкой === */
+.booking__visual{ justify-self:center; }
+
+/* Карточка: контейнер для рамки и кроп-блока */
+.booking__card{
+  position:relative;
+  width:var(--card-size);
+  height:var(--card-size);
+  overflow:visible;
+}
+
+/* Внутренний кроп (убирает прозрачные поля исходной картинки) */
+.booking__crop{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  border-radius:5px;
+}
+
+/* Снимок слегка увеличиваем и сдвигаем, чтобы «съесть» поля */
+.booking__img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:translate(0%, 0%);
+  display:block;
+  border-radius:5px;
+  box-shadow:0 0 10px rgba(0,0,0,.5); 
+}
+
+/* Жёлтая рамка 226×226 по правой кромке (визуальный центр 35%) */
+.booking__accent{
+  position:absolute;
+  top:50%;
+  right:0;
+  transform: translate(calc(35% - var(--accent-bw)/2), -50%);
+  width:var(--accent-size);
+  height:var(--accent-size);
+  border:var(--accent-bw) solid #E8C300;
+  border-radius:5px;
+  box-sizing:border-box;
+  pointer-events:none;
+  z-index:2;
+}
+
+/* Служебная строка — на всю ширину окна и по центру */
+.booking__metaWrap{
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  background:#fff;
+  padding:8px 0;
+}
+.booking__meta{
+  text-align:center;
+  font:12px "Open Sans", system-ui;
+  color:#666;
+  margin:20px 0 0;
+}
+.booking__meta b{ color:#111; }
+
+/* Адаптив: уменьшаем размеры и толщину рамки */
+@media (max-width:900px){
+  .booking{
+    --card-size: 420px;
+    --accent-size: 190px;
+    --accent-bw: 16px;
+  }
+}
+@media (max-width:600px){
+  .booking{
+    --card-size: 340px;
+    --accent-size: 160px;
+    --accent-bw: 14px;
+  }
+}

@@ -1,0 +1,19 @@
+.hero {
+  padding: 64px 0 32px;
+  text-align: center;
+}
+
+.hero__title {
+  font-size: 42px;
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+
+.hero__subtitle {
+  color: #c7c7c7;
+  margin-bottom: 20px;
+}
+
+.hero__btn {
+  text-decoration: none;
+}

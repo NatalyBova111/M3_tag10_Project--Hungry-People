@@ -1,0 +1,200 @@
+/* секция ниже героя */
+.menu{
+  background:#fff;
+  color:#111;
+  padding: 56px 0 64px;
+}
+
+.menu__container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 24px;
+  text-align:center;
+}
+
+/* заголовок */
+.menu__title{
+  font-family:"Banny", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight:700;
+  font-size:28px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin:0;
+}
+
+/* жёлтая черта */
+.menu__dash{
+  width:56px; height:6px;
+  background:#FFD100;
+  border-radius:3px;
+  margin:10px auto 12px;
+}
+
+/* подпись под заголовком */
+.menu__lead{
+  font-family:"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight:700;
+  font-size:14px;
+  line-height:22px;
+  color:#222;
+  opacity:.9;
+  max-width:560px;
+  margin:0 auto 22px;
+}
+
+
+
+
+
+
+
+/* --- ВКЛАДКИ C ТЕКСТОМ И РАЗДЕЛИТЕЛЯМИ --- */
+.menu__tabs{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin: 18px 0 22px;
+  gap: 0;                             /* разделители рисуем, gap не нужен */
+}
+
+/* пункт вкладки (кнопка) */
+.menu__tab{
+  background:none;
+  border:0;
+  padding: 0 18px;                    /* «воздух» вокруг текста */
+  cursor:pointer;
+
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 18px;                  /* как в фигме */
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-align: center;
+
+  color:#8c8c8c;                      /* серый */
+  position: relative;
+  transition: color .15s ease;
+}
+
+.menu__tab:hover{ color:#555; }
+.menu__tab.is-active{ color:#111; }    /* активный — тёмный */
+
+/* тонкая чёрная черта под активным */
+.menu__tab.is-active::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-8px;
+  transform:translateX(-50%);
+  width:22px;
+  height:2px;
+  background:#111;
+  border-radius:1px;
+}
+
+/* вертикальные разделители между пунктами */
+.menu__tab + .menu__tab::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:1px;
+  height:14px;                        /* высота «палочки» */
+  background:#dcdcdc;                 /* светло-серый */
+}
+
+/* компактнее на мобильных */
+@media (max-width: 600px){
+  .menu__tab{ padding: 0 12px; }
+  .menu__tab + .menu__tab::before{ height:12px; }
+}
+
+
+
+
+
+
+
+
+/* сетка 3 колонки и более плотные отступы */
+.menu__grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 60px;     /* можно 40–60, на скрине расстояние ощутимое */
+  row-gap: 18px;
+  text-align:left;
+  margin-top: 6px;
+}
+
+/* --- СТРОКА ПОЗИЦИИ: name ············· price --- */
+.menu__col{ display:flex; flex-direction:column; row-gap:14px; }
+
+
+/* сетка из трёх ячеек: имя | точки | цена */
+.menu__line{
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+}
+
+/* Имя — как в Фигме */
+.menu__name{
+  font-family: "Banny", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 18px;      /* важно: 18/18 */
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color:#111;
+  white-space: nowrap;     /* не переносим имя */
+}
+
+/* «точечная линейка» по центру строки */
+.menu__dots{
+  height: 1px;            /* тонкая линия */
+  align-self: center;
+  /* повторяющаяся штрих-точка — стабильнее, чем radial-gradient во flex */
+  background: repeating-linear-gradient(
+    to right,
+    #bdbdbd 0, #bdbdbd 4px,
+    transparent 4px, transparent 8px
+  );
+  opacity: .7;
+}
+
+
+/* Цена — компактная и прижата к правому краю */
+.menu__price{
+  justify-self: end;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 18px;
+  color: #111;
+  white-space: nowrap;
+}
+
+/* Описание — маленькое и сжатое, только если есть */
+.menu__desc{
+  grid-column: 1 / -1;    /* на всю ширину под линией */
+  margin-top: 4px;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 16px;
+  color: #888;
+}
+
+
+
+
+/* адаптив */
+@media (max-width: 980px){
+  .menu__grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px){
+  .menu__grid{ grid-template-columns: 1fr; }
+}

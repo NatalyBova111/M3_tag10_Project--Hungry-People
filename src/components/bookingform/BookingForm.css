@@ -1,0 +1,27 @@
+.booking-light .bookingform {
+  background: transparent;   
+  border: 0;
+  padding: 0;
+}
+
+.booking-light .bookingform__grid {
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.booking-light .input {
+  background: #efefef;
+  color: #111;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+}
+
+.booking-light .btn {
+  width: 100%;
+  background: #ffd100;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-weight: 700;
+}

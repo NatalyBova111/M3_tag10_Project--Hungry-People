@@ -1,0 +1,230 @@
+/* ==============================
+   ПЕРЕМЕННЫЕ
+   ============================== */
+:root{
+  /* высота хедера: min 420px, ~55.56vw, max 680px */
+  --header-h: clamp(420px, 55.56vw, 680px);
+  /* масштаб фонового фото: 1 — без зума, 0.9 — отъехать, 1.1 — приблизить */
+  --bg-zoom: 0.85;
+
+  --accent: #E8C300;
+}
+
+/* ==============================
+   ФОН (на всю ширину окна)
+   ============================== */
+.header{
+  position: relative;
+  height: var(--header-h);
+  color:#fff;
+
+  /* растягиваем фон на 100vw */
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  overflow:hidden;
+  background:#111; /* сама картинка в ::before */
+}
+
+.header::before{
+  content:"";
+  position:absolute;
+  inset:0;               /* быстрее, чем left/top + width/height */
+  left:50%; top:50%;
+  width:120%; height:120%; /* небольшой запас под зум */
+  transform: translate(-50%, -50%) scale(var(--bg-zoom));
+  transform-origin:center;
+  background: url("/img/header-bg.png") center / cover no-repeat;
+  z-index:0;
+  pointer-events:none;
+}
+
+.header__overlay{
+  position:relative;
+  z-index:2;
+  height:100%;
+}
+
+/* ==============================
+   НАВИГАЦИЯ (верхняя полоса)
+   ============================== */
+.header__top{
+  position:absolute; top:12px; left:24px; right:24px;
+  display:grid;
+  grid-template-columns: minmax(240px,1fr) auto minmax(240px,1fr);
+  align-items:center;
+  column-gap:20px;
+  z-index:3;
+}
+
+.header__nav{
+  display:flex; align-items:center; gap:56px;
+}
+.header__nav--left{  justify-content:flex-end; }
+.header__nav--right{ justify-content:flex-start; }
+
+.header__link,
+.header__link:link,
+.header__link:visited,
+.header__link:hover,
+.header__link:active,
+.header__link:focus{
+  color:#fff; text-decoration:none; opacity:.9;
+  letter-spacing:.08em; font-size:12px; white-space:nowrap;
+}
+.header__link.active{ opacity:1; text-decoration:underline; text-underline-offset:6px; }
+.header__link:hover{  opacity:1; }
+
+/* Логотип-штурвал по центру */
+.header__wheel{
+  position:static;
+  width: clamp(84px, calc(var(--header-h) * 0.15), 140px);
+  height:auto;
+  justify-self:center;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.4));
+  pointer-events:none;
+}
+
+/* Вертикальная подпись слева */
+.header__leftnote{
+  position:absolute; left:12px; top:50%;
+  transform:translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  color:rgba(255,255,255,.8);
+  font-size:12px; letter-spacing:.06em;
+  z-index:2; pointer-events:none;
+}
+
+/* ==============================
+   ЦЕНТРАЛЬНЫЙ БЛОК
+   ============================== */
+.header__center{
+  position:relative; z-index:2; height:100%;
+  display:grid; place-content:center; justify-items:center; text-align:center; gap:14px;
+
+  padding-top: clamp(90px, calc(var(--header-h) * 0.20), 190px);
+}
+
+.header__custom{ display:grid; gap:14px; justify-items:center; }
+
+/* подпись "RESTAURANT" */
+.header__subtitle{
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight:700; font-size:12px; line-height:14px;
+  letter-spacing:.5em; text-transform:uppercase; margin:0;
+}
+
+/* HUNGRY PEOPLE */
+.header__brand{
+  font-family: "Banny", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight:700; font-size: clamp(48px, 6.7vw, 96px);
+  line-height:1; text-transform:uppercase; margin:0;
+}
+
+/* маленькая жёлтая черта под брендом */
+.header__dash{
+  width:56px; height:6px; background:var(--accent);
+  margin:0 auto 4px; border-radius:3px;
+} 
+
+/* ==============================
+   CTA-КНОПКИ
+   ============================== */
+.header__ctas{
+  display:flex; gap:16px; justify-content:center;
+}
+
+.header .btn,
+.header .header__btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:200px; height:60px;
+  font-family:"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight:700; font-size:12px; line-height:20px; text-transform:uppercase;
+  color:#fff; border-radius:0; text-decoration:none; cursor:pointer;
+  transition:transform .12s ease, opacity .12s ease, background .12s ease, color .12s ease;
+}
+
+.header .btn--ghost{
+  background:transparent; border:2px solid #fff; color:#fff;
+}
+.header .btn:not(.btn--ghost){
+  background:var(--accent); border:none; color:#fff;
+}
+
+.header .btn:hover{  transform: translateY(-1px); }
+.header .btn:active{ transform: translateY(0); opacity:.95; }
+
+/* Активная кнопка становится жёлтой */
+.header__ctas a.active,
+.header__ctas a[aria-current="page"],
+.header__ctas a.is-active{
+  background:var(--accent) !important;
+  border:none !important;
+  color:#fff !important;
+}
+
+/* Неактивная «прозрачная» */
+.header__ctas a.btn--ghost:not(.active):not([aria-current="page"]):not(.is-active){
+  background:transparent; border:2px solid #fff; color:#fff;
+}
+
+/* ==============================
+   СОЦСЕТИ (иконки 40×40 в PNG)
+   ============================== */
+.header__social{
+  position:absolute; right:22px; top:50%;
+  transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:12px; z-index:2;
+}
+
+.socialdot{
+  display:inline-grid; place-items:center;
+  width:40px; height:40px; background:transparent; border:0; padding:0;
+  text-decoration:none; transition:transform .12s ease, opacity .12s ease;
+}
+.socialdot img{ width:40px; height:40px; display:block; }
+.socialdot:hover{ transform:scale(1.05); opacity:.95; }
+
+/* ==============================
+   КНОПКА-СТРЕЛКА (скролл вниз)
+   ============================== */
+.header__scroll{
+  position:absolute; left:50%; transform:translateX(-50%);
+  bottom: clamp(24px, calc(var(--header-h) * 0.12), 80px); 
+  z-index:3; display:inline-grid; place-items:center;
+  background:transparent; border:0; padding:0; cursor:pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.header__scroll img{ width:36px; height:36px; display:block; }
+.header__scroll:hover{ transform:translateX(-50%) scale(1.05); }
+
+/* ==============================
+   АДАПТИВ
+   ============================== */
+@media (max-width: 1024px){
+  .header__nav{ gap:40px; }
+  .header__top{
+    grid-template-columns: minmax(200px,1fr) auto minmax(200px,1fr);
+    column-gap:16px;
+  }
+}
+
+@media (max-width: 900px){
+  .header__center{ padding-top: clamp(70px, calc(var(--header-h) * 0.18), 160px); }
+  .header__scroll{ bottom: clamp(18px, calc(var(--header-h) * 0.10), 60px); }
+}
+
+@media (max-width: 600px){
+  .header__nav{ gap:16px; }
+  .header__top{
+    grid-template-columns: minmax(140px,1fr) auto minmax(140px,1fr);
+    column-gap:12px;
+  }
+}
+
+/* ==============================
+   УНИВЕРСАЛЬНАЯ ЖЁЛТАЯ ЛИНИЯ ДЛЯ РАЗДЕЛОВ
+   ============================== */
+.section__dash{
+  width:56px; height:6px; background:var(--accent);
+  border-radius:3px; margin:8px auto 24px;
+} 

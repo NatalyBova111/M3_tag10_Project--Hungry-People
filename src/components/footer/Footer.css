@@ -1,0 +1,11 @@
+
+.site-footer{
+  background:#0f0f0f;
+  color:#9d9d9d;
+  text-align:center;
+  padding:18px 12px;
+  font-size:12px;
+
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+}

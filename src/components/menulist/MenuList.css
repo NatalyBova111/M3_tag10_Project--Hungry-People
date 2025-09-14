@@ -1,0 +1,9 @@
+.menulist__title { margin-bottom: 12px; }
+
+.menulist__grid { display: grid; gap: 12px; }
+
+.menulist__row { display: flex; justify-content: space-between; }
+
+.menulist__name { font-weight: 600; }
+.menulist__desc { color: #c7c7c7; font-size: 14px; }
+.menulist__price { font-weight: 700; }

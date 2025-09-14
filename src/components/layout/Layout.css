@@ -1,0 +1,9 @@
+
+.layout__main { padding: 0; }
+
+
+.layout__container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
